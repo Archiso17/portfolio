@@ -1,0 +1,146 @@
+namespace portfolio
+
+pub struct NavItem {
+    href: str
+    label: str
+}
+
+pub struct Stat {
+    value: str
+    label: str
+}
+
+pub struct Skill {
+    title: str
+    tags: Vec<str>
+}
+
+pub struct Project {
+    title: str
+    kicker: str
+    body: str
+    tags: Vec<str>
+    link_href: str = ""
+    link_label: str = ""
+}
+
+pub struct Step {
+    title: str
+    body: str
+}
+
+pub fn nav_items() -> Vec<NavItem> {
+    let v = Vec.with_capacity<NavItem>(6)
+    v.push(NavItem { href: "#about", label: "About" })
+    v.push(NavItem { href: "#skills", label: "Skills" })
+    v.push(NavItem { href: "#projects", label: "Projects" })
+    v.push(NavItem { href: "#practice", label: "Approach" })
+    v.push(NavItem { href: "#notes", label: "Notes" })
+    v.push(NavItem { href: "#contact", label: "Contact" })
+    v
+}
+
+pub fn stats() -> Vec<Stat> {
+    let v = Vec.with_capacity<Stat>(3)
+    v.push(Stat { value: "200+", label: "public troubleshooting notes" })
+    v.push(Stat { value: "20+", label: "Windows / IIS servers in my care" })
+    v.push(Stat { value: "55 KB", label: "this whole page, compiled to wasm" })
+    v
+}
+
+pub fn skills() -> Vec<Skill> {
+    let v = Vec.with_capacity<Skill>(6)
+    v.push(Skill {
+        title: "Systems &amp; servers"
+        tags: ["Windows Server", "IIS", "SQL Server", "Linux", "WildFly", "Active Directory", "RDP"]
+    })
+    v.push(Skill {
+        title: "CI/CD &amp; automation"
+        tags: ["Jenkins", "Groovy", "GitLab", "Web Deploy", "PowerShell"]
+    })
+    v.push(Skill {
+        title: "Containers &amp; VMs"
+        tags: ["Docker", "WSL 2", "VM provisioning", "Snapshots", "Backups"]
+    })
+    v.push(Skill {
+        title: "Code &amp; data"
+        tags: ["PowerShell", "Python", "Bash", "SQL", "HTML / CSS / JS"]
+    })
+    v.push(Skill {
+        title: "Networking"
+        tags: ["Switches", "VLANs", "IGMP / multicast", "DNS", "Firewall rules", "tcpdump"]
+    })
+    v.push(Skill {
+        title: "Security &amp; hygiene"
+        tags: ["Least privilege", "Patching", "Log access", "Secret handling", "Hardening"]
+    })
+    v
+}
+
+pub fn projects() -> Vec<Project> {
+    let v = Vec.with_capacity<Project>(6)
+    v.push(Project {
+        title: "Multi-target deployment pipeline"
+        kicker: "Jenkins · Groovy · Web Deploy"
+        body: "One Jenkins pipeline, many IIS targets, zero drama. Pre-flight checks, per-server status, a rollback path."
+        tags: ["Jenkins", "Groovy", "PowerShell"]
+    })
+    v.push(Project {
+        title: "IIS fleet standardisation"
+        kicker: "Windows Server · IIS · Access"
+        body: "20+ standalone IIS boxes on one repeatable build — read-only log access, no shared passwords."
+        tags: ["IIS", "Patching", "AuthN"]
+    })
+    v.push(Project {
+        title: "Public troubleshooting knowledge base"
+        kicker: "MkDocs · GitHub Pages"
+        body: "200+ real fixes, cleaned of anything confidential, searchable and published as I hit them."
+        tags: ["MkDocs", "Python", "GitHub Actions"]
+        link_href: "https://archiso17.github.io/knowledge-base/"
+        link_label: "Browse the notes"
+    })
+    v.push(Project {
+        title: "WildFly multicast diagnosis"
+        kicker: "Linux · WildFly · IGMP"
+        body: "Found the stall below the app: multicast traffic and IGMP behaviour on the switch, not WildFly."
+        tags: ["WildFly", "tcpdump", "Linux"]
+    })
+    v.push(Project {
+        title: "Pyffuf"
+        kicker: "Python · security tooling"
+        body: "A tidy wrapper around ffuf — repeatable web fuzzing with sane defaults and consistent output."
+        tags: ["Python", "CLI", "ffuf"]
+        link_href: "https://github.com/Archiso17/Pyffuf"
+        link_label: "View on GitHub"
+    })
+    v.push(Project {
+        title: "User management console"
+        kicker: "HTML · JavaScript · CRUD"
+        body: "A compact admin console for users and roles. Plain front-end, no framework doing the thinking."
+        tags: ["JavaScript", "HTML/CSS", "REST"]
+        link_href: "https://github.com/Archiso17/User_Management_Console"
+        link_label: "View on GitHub"
+    })
+    v
+}
+
+pub fn steps() -> Vec<Step> {
+    let v = Vec.with_capacity<Step>(4)
+    v.push(Step {
+        title: "Measure first"
+        body: "Logs and packets before guesses."
+    })
+    v.push(Step {
+        title: "Automate the second run"
+        body: "Do it once by hand. Script it next time."
+    })
+    v.push(Step {
+        title: "Least privilege, always"
+        body: "Named accounts, read-only by default, no shared passwords."
+    })
+    v.push(Step {
+        title: "Write it down"
+        body: "A fix nobody can find isn’t fixed."
+    })
+    v
+}
